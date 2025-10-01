@@ -1,0 +1,162 @@
+{% extends "base.html" %}
+
+{% block title %}О проекте - Кулинарная книга{% endblock %}
+
+{% block content %}
+<section class="about-section">
+    <div class="container">
+        <div class="about-header">
+            <h1>О нашем проекте</h1>
+            <div class="about-icon">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <div class="about-text">
+                <p class="lead">
+                    "Кулинарная книга" - это коллекция любимых рецептов, собранных для того, 
+                    чтобы сделать ваше кулинарное путешествие более простым и приятным.
+                </p>
+
+                <p>
+                    Мы верим, что готовка - это не только способ накормить семью, но и возможность 
+                    проявить творчество, выразить заботу и создать теплую атмосферу дома.
+                    Каждый рецепт в нашей коллекции тщательно отобран и протестирован.
+                </p>
+
+                <p>
+                    Наша цель - сделать кулинарию доступной для каждого, независимо от уровня 
+                    подготовки. От простых повседневных блюд до изысканных праздничных 
+                    творений - у нас есть рецепт для любого случая.
+                </p>
+            </div>
+
+            <div class="about-features">
+                <div class="about-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Проверенные рецепты</h3>
+                    <p>Все рецепты тщательно отобраны и протестированы нашей командой</p>
+                </div>
+
+                <div class="about-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3>Удобный интерфейс</h3>
+                    <p>Простая навигация и понятные инструкции для комфортного использования</p>
+                </div>
+
+                <div class="about-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <h3>Разнообразие блюд</h3>
+                    <p>От простых закусок до праздничных блюд - рецепты на любой вкус</p>
+                </div>
+
+                <div class="about-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Экономия времени</h3>
+                    <p>Четкие инструкции и точное время приготовления для планирования</p>
+                </div>
+
+                <div class="about-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Для всей семьи</h3>
+                    <p>Рецепты подходят как для начинающих, так и для опытных поваров</p>
+                </div>
+
+                <div class="about-feature">
+                    <div class="feature-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h3>Полезная еда</h3>
+                    <p>Акцент на здоровые ингредиенты и сбалансированное питание</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Statistics -->
+        <div class="about-stats">
+            <h2>Наши достижения</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Проверенных рецептов</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-list"></i>
+                    </div>
+                    <div class="stat-number">4</div>
+                    <div class="stat-label">Категории блюд</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-thumbs-up"></i>
+                    </div>
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Качественный контент</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="stat-number">0₽</div>
+                    <div class="stat-label">Стоимость использования</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Team Section -->
+        <div class="team-section">
+            <h2>Технологии</h2>
+            <div class="tech-stack">
+                <div class="tech-item">
+                    <i class="fab fa-python"></i>
+                    <span>Python Flask</span>
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-html5"></i>
+                    <span>HTML5</span>
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-css3-alt"></i>
+                    <span>CSS3</span>
+                </div>
+                <div class="tech-item">
+                    <i class="fab fa-js-square"></i>
+                    <span>JavaScript</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Call to Action -->
+        <div class="about-cta">
+            <h2>Готовы начать готовить?</h2>
+            <p>Присоединяйтесь к нашему кулинарному сообществу и откройте для себя мир вкусной еды!</p>
+            <div class="cta-buttons">
+                <a href="{{ url_for('recipes') }}" class="btn btn--primary btn--lg">
+                    <i class="fas fa-utensils"></i> Смотреть рецепты
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn--outline btn--lg">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

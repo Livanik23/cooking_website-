@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}Кулинарная книга - Вкусные рецепты для всей семьи{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero">
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Добро пожаловать в мир вкусной еды!</h1>
+            <p class="hero-description">
+                Откройте для себя коллекцию проверенных рецептов от классических блюд 
+                до современных кулинарных творений. Готовьте с удовольствием!
+            </p>
+            <a href="{{ url_for('recipes') }}" class="btn btn--primary btn--lg">
+                <i class="fas fa-book-open"></i> Посмотреть рецепты
+            </a>
+        </div>
+        <div class="hero-features">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-bowl-food"></i>
+                </div>
+                <h3>Разнообразные блюда</h3>
+                <p>От супов до десертов - найдите рецепт на любой вкус</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <h3>Пошаговые инструкции</h3>
+                <p>Подробные описания каждого этапа приготовления</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chef-hat"></i>
+                </div>
+                <h3>Для всех уровней</h3>
+                <p>Рецепты как для начинающих, так и для опытных поваров</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Statistics Section -->
+<section class="stats-section">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">8</div>
+                <div class="stat-label">Рецептов</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">4</div>
+                <div class="stat-label">Категории</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">100%</div>
+                <div class="stat-label">Проверенные</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">0</div>
+                <div class="stat-label">Рублей</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Recipes Preview -->
+<section class="popular-recipes">
+    <div class="container">
+        <h2 class="section-title">Популярные рецепты</h2>
+        <div class="recipes-preview">
+            <div class="recipe-preview-card">
+                <div class="recipe-preview-icon">🍲</div>
+                <h3>Классический борщ</h3>
+                <p>Традиционный украинский суп</p>
+                <a href="{{ url_for('recipe_detail', recipe_id=1) }}" class="btn btn--outline">Смотреть рецепт</a>
+            </div>
+            <div class="recipe-preview-card">
+                <div class="recipe-preview-icon">🥗</div>
+                <h3>Салат Оливье</h3>
+                <p>Любимый новогодний салат</p>
+                <a href="{{ url_for('recipe_detail', recipe_id=2) }}" class="btn btn--outline">Смотреть рецепт</a>
+            </div>
+            <div class="recipe-preview-card">
+                <div class="recipe-preview-icon">🥞</div>
+                <h3>Блины на молоке</h3>
+                <p>Тонкие и нежные блинчики</p>
+                <a href="{{ url_for('recipe_detail', recipe_id=3) }}" class="btn btn--outline">Смотреть рецепт</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

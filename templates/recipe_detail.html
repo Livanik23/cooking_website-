@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+
+{% block title %}{{ recipe.name }} - Рецепт{% endblock %}
+
+{% block content %}
+<section class="recipe-detail">
+    <div class="container">
+        <div class="recipe-header">
+            <a href="{{ url_for('recipes') }}" class="btn btn--secondary back-btn">
+                <i class="fas fa-arrow-left"></i> Назад к рецептам
+            </a>
+
+            <div class="recipe-info">
+                <div class="recipe-icon">
+                    {% if recipe.category == 'Первые блюда' %}🍲
+                    {% elif recipe.category == 'Вторые блюда' %}🍗
+                    {% elif recipe.category == 'Салаты' %}🥗
+                    {% elif recipe.category == 'Выпечка' %}🥧
+                    {% else %}🍽️
+                    {% endif %}
+                </div>
+                <h1 class="recipe-title">{{ recipe.name }}</h1>
+                <div class="recipe-meta">
+                    <span class="meta-item">
+                        <i class="fas fa-clock"></i>
+                        <span>{{ recipe.time }}</span>
+                    </span>
+                    <span class="meta-item">
+                        <i class="fas fa-users"></i>
+                        <span>{{ recipe.servings }} порций</span>
+                    </span>
+                    <span class="meta-item">
+                        <i class="fas fa-tag"></i>
+                        <span>{{ recipe.category }}</span>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="recipe-content">
+            <div class="ingredients-section">
+                <h2><i class="fas fa-list"></i> Ингредиенты</h2>
+                <div class="ingredients-list">
+                    {% for ingredient in recipe.ingredients %}
+                        <div class="ingredient-item">
+                            <label class="ingredient-checkbox">
+                                <input type="checkbox">
+                                <span class="checkmark"></span>
+                                <span class="ingredient-text">{{ ingredient }}</span>
+                            </label>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Shopping List Button -->
+                <button class="btn btn--outline shopping-list-btn" onclick="createShoppingList()">
+                    <i class="fas fa-shopping-cart"></i> Создать список покупок
+                </button>
+            </div>
+
+            <div class="instructions-section">
+                <h2><i class="fas fa-tasks"></i> Пошаговое приготовление</h2>
+                <div class="instructions-list">
+                    {% for instruction in recipe.instructions %}
+                        <div class="instruction-item">
+                            <div class="instruction-number">{{ loop.index }}</div>
+                            <div class="instruction-text">{{ instruction }}</div>
+                            <button class="instruction-check" onclick="toggleStep(this)">
+                                <i class="fas fa-check"></i>
+                            </button>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <!-- Timer Section -->
+                <div class="timer-section">
+                    <h3><i class="fas fa-stopwatch"></i> Таймер</h3>
+                    <div class="timer-controls">
+                        <input type="number" id="timer-minutes" placeholder="Минуты" min="1" max="180" value="10">
+                        <button class="btn btn--primary" onclick="startTimer()">
+                            <i class="fas fa-play"></i> Запустить
+                        </button>
+                        <button class="btn btn--secondary" onclick="stopTimer()">
+                            <i class="fas fa-stop"></i> Остановить
+                        </button>
+                        <div id="timer-display" class="timer-display">00:00</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info -->
+        <div class="recipe-footer">
+            <div class="recipe-tips">
+                <h3><i class="fas fa-lightbulb"></i> Полезные советы</h3>
+                <ul>
+                    <li>Все ингредиенты лучше подготовить заранее</li>
+                    <li>Следите за временем приготовления каждого этапа</li>
+                    <li>Пробуйте блюдо на вкус в процессе готовки</li>
+                    <li>Подавайте блюдо сразу после приготовления для лучшего вкуса</li>
+                </ul>
+            </div>
+
+            <div class="recipe-actions">
+                <button class="btn btn--outline" onclick="printRecipe()">
+                    <i class="fas fa-print"></i> Распечатать рецепт
+                </button>
+                <button class="btn btn--outline" onclick="shareRecipe()">
+                    <i class="fas fa-share"></i> Поделиться
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+let timerInterval;
+let timeLeft = 0;
+
+function createShoppingList() {
+    const ingredients = [];
+    document.querySelectorAll('.ingredient-text').forEach(item => {
+        ingredients.push(item.textContent);
+    });
+
+    const listText = ingredients.join('\n');
+    const blob = new Blob([listText], { type: 'text/plain' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '{{ recipe.name }} - список покупок.txt';
+    a.click();
+    window.URL.revokeObjectURL(url);
+}
+
+function toggleStep(button) {
+    const step = button.closest('.instruction-item');
+    step.classList.toggle('completed');
+
+    if (step.classList.contains('completed')) {
+        button.innerHTML = '<i class="fas fa-check"></i>';
+    } else {
+        button.innerHTML = '<i class="fas fa-check"></i>';
+    }
+}
+
+function startTimer() {
+    const minutes = parseInt(document.getElementById('timer-minutes').value) || 10;
+    timeLeft = minutes * 60;
+
+    if (timerInterval) {
+        clearInterval(timerInterval);
+    }
+
+    updateTimerDisplay();
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+            clearInterval(timerInterval);
+            alert('Время вышло! ⏰');
+            // Можно добавить звуковое уведомление
+        }
+    }, 1000);
+}
+
+function stopTimer() {
+    if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+    }
+}
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    const display = document.getElementById('timer-display');
+    display.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+
+    if (timeLeft <= 60 && timeLeft > 0) {
+        display.style.color = '#ff4757'; // Красный цвет для последней минуты
+    } else {
+        display.style.color = '#2ecc71';
+    }
+}
+
+function printRecipe() {
+    window.print();
+}
+
+function shareRecipe() {
+    if (navigator.share) {
+        navigator.share({
+            title: '{{ recipe.name }}',
+            text: 'Посмотри этот интересный рецепт!',
+            url: window.location.href
+        });
+    } else {
+        // Fallback для браузеров без поддержки Web Share API
+        navigator.clipboard.writeText(window.location.href).then(() => {
+            alert('Ссылка скопирована в буфер обмена!');
+        });
+    }
+}
+
+// Сохранение прогресса готовки в localStorage
+function saveProgress() {
+    const completed = [];
+    document.querySelectorAll('.instruction-item.completed').forEach((item, index) => {
+        completed.push(index);
+    });
+    localStorage.setItem('recipe_{{ recipe.id }}_progress', JSON.stringify(completed));
+}
+
+// Восстановление прогресса при загрузке страницы
+document.addEventListener('DOMContentLoaded', function() {
+    const saved = localStorage.getItem('recipe_{{ recipe.id }}_progress');
+    if (saved) {
+        const completed = JSON.parse(saved);
+        const steps = document.querySelectorAll('.instruction-item');
+        completed.forEach(index => {
+            if (steps[index]) {
+                steps[index].classList.add('completed');
+            }
+        });
+    }
+});
+
+// Автосохранение прогресса
+document.addEventListener('click', function(e) {
+    if (e.target.closest('.instruction-check')) {
+        setTimeout(saveProgress, 100);
+    }
+});
+</script>
+{% endblock %}
